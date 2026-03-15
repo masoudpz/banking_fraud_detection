@@ -1,0 +1,157 @@
+{
+  "data_path": "D:\\Projects\\banking_fraud_detection\\data\\raw\\PS_20174392719_1491204439457_log.csv",
+  "num_rows": 6362620,
+  "windows": [
+    {
+      "window_index": 1,
+      "time_bounds": {
+        "train_end": 236.0,
+        "validation_end": 301.0,
+        "test_end": 354.0
+      },
+      "split_sizes": {
+        "train_rows": 3151015,
+        "validation_rows": 953516,
+        "test_rows": 964566
+      },
+      "best_model": "random_forest",
+      "models": {
+        "logistic_regression": {
+          "validation": {
+            "precision": 0.6344827586206897,
+            "recall": 1.0,
+            "f1": 0.7763713080168777,
+            "pr_auc": 0.7688710477811623,
+            "confusion_matrix": {
+              "tp": 736,
+              "fp": 424,
+              "tn": 952356,
+              "fn": 0
+            },
+            "fraud_capture_rate": 1.0
+          },
+          "test": {
+            "precision": 0.2304147465437788,
+            "recall": 1.0,
+            "f1": 0.3745318352059925,
+            "pr_auc": 0.5705394190871369,
+            "confusion_matrix": {
+              "tp": 550,
+              "fp": 1837,
+              "tn": 962179,
+              "fn": 0
+            },
+            "fraud_capture_rate": 1.0
+          },
+          "artifact_path": "D:\\Projects\\banking_fraud_detection\\spark_pipeline\\artifacts\\retraining\\window_01\\logistic_regression\\model_artifact.json"
+        },
+        "random_forest": {
+          "validation": {
+            "precision": 0.9959294436906377,
+            "recall": 0.9972826086956522,
+            "f1": 0.9966055668703327,
+            "pr_auc": 0.9991293688892773,
+            "confusion_matrix": {
+              "tp": 734,
+              "fp": 3,
+              "tn": 952777,
+              "fn": 2
+            },
+            "fraud_capture_rate": 0.9972826086956522
+          },
+          "test": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "pr_auc": 0.9998099461514096,
+            "confusion_matrix": {
+              "tp": 550,
+              "fp": 0,
+              "tn": 964016,
+              "fn": 0
+            },
+            "fraud_capture_rate": 1.0
+          },
+          "artifact_path": "D:\\Projects\\banking_fraud_detection\\spark_pipeline\\artifacts\\retraining\\window_01\\random_forest\\model_artifact.json"
+        }
+      },
+      "artifact_dir": "D:\\Projects\\banking_fraud_detection\\spark_pipeline\\artifacts\\retraining\\window_01"
+    },
+    {
+      "window_index": 2,
+      "time_bounds": {
+        "train_end": 280.0,
+        "validation_end": 332.0,
+        "test_end": 400.0
+      },
+      "split_sizes": {
+        "train_rows": 3792821,
+        "validation_rows": 951997,
+        "test_rows": 1042212
+      },
+      "best_model": "random_forest",
+      "models": {
+        "logistic_regression": {
+          "validation": {
+            "precision": 0.23474968447623054,
+            "recall": 1.0,
+            "f1": 0.3802385008517888,
+            "pr_auc": 0.5854373249814382,
+            "confusion_matrix": {
+              "tp": 558,
+              "fp": 1819,
+              "tn": 949620,
+              "fn": 0
+            },
+            "fraud_capture_rate": 1.0
+          },
+          "test": {
+            "precision": 0.9959839357429718,
+            "recall": 1.0,
+            "f1": 0.9979879275653923,
+            "pr_auc": 0.7119617224880382,
+            "confusion_matrix": {
+              "tp": 744,
+              "fp": 3,
+              "tn": 1041465,
+              "fn": 0
+            },
+            "fraud_capture_rate": 1.0
+          },
+          "artifact_path": "D:\\Projects\\banking_fraud_detection\\spark_pipeline\\artifacts\\retraining\\window_02\\logistic_regression\\model_artifact.json"
+        },
+        "random_forest": {
+          "validation": {
+            "precision": 0.9587628865979382,
+            "recall": 1.0,
+            "f1": 0.9789473684210526,
+            "pr_auc": 0.9999561370529112,
+            "confusion_matrix": {
+              "tp": 558,
+              "fp": 24,
+              "tn": 951415,
+              "fn": 0
+            },
+            "fraud_capture_rate": 1.0
+          },
+          "test": {
+            "precision": 0.9712793733681462,
+            "recall": 1.0,
+            "f1": 0.9854304635761589,
+            "pr_auc": 0.999980417289753,
+            "confusion_matrix": {
+              "tp": 744,
+              "fp": 22,
+              "tn": 1041446,
+              "fn": 0
+            },
+            "fraud_capture_rate": 1.0
+          },
+          "artifact_path": "D:\\Projects\\banking_fraud_detection\\spark_pipeline\\artifacts\\retraining\\window_02\\random_forest\\model_artifact.json"
+        }
+      },
+      "artifact_dir": "D:\\Projects\\banking_fraud_detection\\spark_pipeline\\artifacts\\retraining\\window_02"
+    }
+  ],
+  "manifest_path": "D:\\Projects\\banking_fraud_detection\\spark_pipeline\\artifacts\\retraining\\retraining_manifest.json"
+}

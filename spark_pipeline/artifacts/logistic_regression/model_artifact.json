@@ -1,0 +1,81 @@
+{
+  "model_name": "logistic_regression",
+  "estimator_class": "LogisticRegressionModel",
+  "pipeline_stages": [
+    "StringIndexerModel",
+    "OneHotEncoderModel",
+    "VectorAssembler",
+    "LogisticRegressionModel"
+  ],
+  "numeric_features": [
+    "event_time",
+    "amount",
+    "source_balance_before",
+    "source_balance_after",
+    "dest_balance_before",
+    "dest_balance_after",
+    "is_flagged_fraud",
+    "source_balance_delta",
+    "dest_balance_delta",
+    "amount_to_source_balance_ratio",
+    "amount_to_dest_balance_ratio",
+    "source_drained_flag",
+    "is_transfer_or_cashout",
+    "balance_mismatch_flag"
+  ],
+  "categorical_feature": "transaction_type",
+  "transaction_type_labels": [
+    "CASH_IN",
+    "CASH_OUT",
+    "DEBIT",
+    "PAYMENT",
+    "TRANSFER"
+  ],
+  "one_hot_drop_last": true,
+  "stream_feature_order": [
+    "event_time",
+    "amount",
+    "source_balance_before",
+    "source_balance_after",
+    "dest_balance_before",
+    "dest_balance_after",
+    "is_flagged_fraud",
+    "source_balance_delta",
+    "dest_balance_delta",
+    "amount_to_source_balance_ratio",
+    "amount_to_dest_balance_ratio",
+    "source_drained_flag",
+    "is_transfer_or_cashout",
+    "balance_mismatch_flag",
+    "transaction_type__CASH_IN",
+    "transaction_type__CASH_OUT",
+    "transaction_type__DEBIT",
+    "transaction_type__PAYMENT",
+    "transaction_type__TRANSFER"
+  ],
+  "parameters": {
+    "coefficients": [
+      -0.0016860475666161103,
+      1.2910948533864426e-07,
+      9.269043705469882e-08,
+      -2.3767982989956928e-08,
+      -5.301051848665135e-08,
+      -2.8750681307337863e-08,
+      7.88581709324418,
+      2.989601832872029e-07,
+      2.6287302999913255e-08,
+      -2.999978550760075e-05,
+      5.933473539042847e-07,
+      3.7506010729460066,
+      1.0648427587414269,
+      -5.153431887822212,
+      -0.06755752460452652,
+      0.1958171629915551,
+      -1.4565122619570903,
+      -1.4551454868690388,
+      0.8136236724742222
+    ],
+    "intercept": -2.1162906750968684,
+    "num_features": 19
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://banking-fraud-detection/schemas/enriched_transaction.json",
+  "title": "EnrichedTransaction",
+  "description": "Transaction event with append-only derived features from Flink",
+  "type": "object",
+  "required": [
+    "transaction_id",
+    "event_time",
+    "amount",
+    "source_balance_delta",
+    "dest_balance_delta",
+    "amount_to_source_balance_ratio",
+    "source_drained_flag",
+    "is_transfer_or_cashout"
+  ],
+  "properties": {
+    "transaction_id": { "type": "string" },
+    "event_time": { "type": "integer" },
+    "transaction_type": { "type": "string" },
+    "amount": { "type": "number" },
+    "source_account": { "type": "string" },
+    "dest_account": { "type": "string" },
+    "source_balance_before": { "type": "number" },
+    "source_balance_after": { "type": "number" },
+    "dest_balance_before": { "type": "number" },
+    "dest_balance_after": { "type": "number" },
+    "is_fraud": { "type": "boolean" },
+    "is_flagged_fraud": { "type": "boolean" },
+    "source_balance_delta": { "type": "number", "description": "Change in source balance for this transaction" },
+    "dest_balance_delta": { "type": "number", "description": "Change in destination balance for this transaction" },
+    "amount_to_source_balance_ratio": { "type": "number", "description": "Current amount divided by source balance before transaction" },
+    "source_drained_flag": { "type": "boolean", "description": "True when source balance reaches zero after the transaction" },
+    "is_transfer_or_cashout": { "type": "boolean", "description": "True for TRANSFER or CASH_OUT transaction types" }
+  }
+}

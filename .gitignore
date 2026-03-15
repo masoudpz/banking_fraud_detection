@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# Virtual env (if using venv instead of .env folder)
+venv/
+.venv/
+.env/
+env/
+
+# Data (keep samples, ignore large raw files)
+data/raw/*.csv
+!data/raw/.gitkeep
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Environment
+.env.local
+config.env
+*.local
+
+# Logs
+*.log
+
+# Flink connector JAR (download via download_connector script)
+flink_jobs/lib/*.jar

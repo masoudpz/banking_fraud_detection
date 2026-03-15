@@ -1,0 +1,80 @@
+{
+  "model_name": "logistic_regression",
+  "estimator_class": "LogisticRegressionModel",
+  "pipeline_stages": [
+    "StringIndexerModel",
+    "OneHotEncoderModel",
+    "VectorAssembler",
+    "LogisticRegressionModel"
+  ],
+  "numeric_features": [
+    "event_time",
+    "amount",
+    "source_balance_before",
+    "source_balance_after",
+    "dest_balance_before",
+    "dest_balance_after",
+    "is_flagged_fraud",
+    "source_balance_delta",
+    "dest_balance_delta",
+    "amount_to_source_balance_ratio",
+    "amount_to_dest_balance_ratio",
+    "source_drained_flag",
+    "is_transfer_or_cashout",
+    "balance_mismatch_flag"
+  ],
+  "categorical_feature": "transaction_type",
+  "transaction_type_labels": [
+    "CASH_IN",
+    "CASH_OUT",
+    "DEBIT",
+    "PAYMENT",
+    "TRANSFER"
+  ],
+  "one_hot_drop_last": true,
+  "stream_feature_order": [
+    "event_time",
+    "amount",
+    "source_balance_before",
+    "source_balance_after",
+    "dest_balance_before",
+    "dest_balance_after",
+    "is_flagged_fraud",
+    "source_balance_delta",
+    "dest_balance_delta",
+    "amount_to_source_balance_ratio",
+    "amount_to_dest_balance_ratio",
+    "source_drained_flag",
+    "is_transfer_or_cashout",
+    "balance_mismatch_flag",
+    "transaction_type__CASH_IN",
+    "transaction_type__CASH_OUT",
+    "transaction_type__DEBIT",
+    "transaction_type__PAYMENT"
+  ],
+  "parameters": {
+    "coefficients": [
+      -0.0023639573181480464,
+      1.581851721789356e-07,
+      8.873156862183059e-08,
+      -2.593937347178296e-08,
+      -5.746467530436944e-08,
+      -1.972006274079278e-08,
+      7.308994959077697,
+      2.995240520736411e-07,
+      8.685149898904893e-08,
+      -3.058080334004498e-05,
+      1.3183431572277709e-06,
+      3.7488229660167103,
+      1.0602581480684965,
+      -5.102727980529848,
+      -0.06760667745765621,
+      0.20276399692030234,
+      -1.4610030694336256,
+      -1.4545453675277549,
+      0.798544394282681
+    ],
+    "intercept": -2.1183157613540677,
+    "num_features": 19
+  }
+}

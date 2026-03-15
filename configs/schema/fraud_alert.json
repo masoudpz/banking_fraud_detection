@@ -1,0 +1,29 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://banking-fraud-detection/schemas/fraud_alert.json",
+  "title": "FraudAlert",
+  "description": "Fraud alert emitted by the online scoring layer",
+  "type": "object",
+  "required": [
+    "alert_id",
+    "transaction_id",
+    "event_time",
+    "alert_type",
+    "severity",
+    "fraud_probability",
+    "reasons"
+  ],
+  "properties": {
+    "alert_id": { "type": "string" },
+    "transaction_id": { "type": "string" },
+    "event_time": { "type": "integer" },
+    "alert_type": { "type": "string" },
+    "severity": { "type": "string" },
+    "fraud_probability": { "type": "number" },
+    "model_name": { "type": "string" },
+    "reasons": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}

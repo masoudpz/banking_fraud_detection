@@ -1,0 +1,180 @@
+services:
+  zookeeper:
+    image: confluentinc/cp-zookeeper:7.5.0
+    container_name: fraud-zookeeper
+    environment:
+      ZOOKEEPER_CLIENT_PORT: 2181
+      ZOOKEEPER_TICK_TIME: 2000
+    ports:
+      - "2181:2181"
+    volumes:
+      - zookeeper-data:/var/lib/zookeeper/data
+    healthcheck:
+      test: ["CMD", "nc", "-z", "localhost", "2181"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  kafka:
+    image: confluentinc/cp-kafka:7.5.0
+    container_name: fraud-kafka
+    depends_on:
+      zookeeper:
+        condition: service_healthy
+    ports:
+      - "9092:9092"
+      - "29092:29092"
+    environment:
+      KAFKA_BROKER_ID: 1
+      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,PLAINTEXT_HOST:PLAINTEXT
+      KAFKA_LISTENERS: PLAINTEXT://0.0.0.0:29092,PLAINTEXT_HOST://0.0.0.0:9092
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:29092,PLAINTEXT_HOST://127.0.0.1:9092
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "true"
+    volumes:
+      - kafka-data:/var/lib/kafka/data
+    healthcheck:
+      test: ["CMD", "kafka-broker-api-versions", "--bootstrap-server", "localhost:9092"]
+      interval: 10s
+      timeout: 10s
+      retries: 5
+
+  replay:
+    image: python:3.10-slim
+    container_name: fraud-replay
+    depends_on:
+      kafka:
+        condition: service_started
+    environment:
+      KAFKA_BOOTSTRAP_SERVERS: kafka:29092
+    volumes:
+      - .:/app
+    working_dir: /app
+    command: >
+      bash -c "pip install -q kafka-python PyYAML &&
+        python scripts/replay_data.py --max-rows 2000 --speed 3600"
+    profiles:
+      - replay
+
+  flink-enrichment:
+    build:
+      context: .
+      dockerfile: flink_jobs/Dockerfile.pyflink
+    image: banking-fraud-pyflink:1.18.1
+    container_name: fraud-flink-enrichment
+    depends_on:
+      kafka:
+        condition: service_started
+    environment:
+      KAFKA_BOOTSTRAP_SERVERS: kafka:29092
+    volumes:
+      - .:/app
+    working_dir: /app
+    command: python flink_jobs/enrichment_job.py
+    profiles:
+      - flink
+
+  consume-enriched:
+    image: python:3.10-slim
+    container_name: fraud-consume-enriched
+    depends_on:
+      kafka:
+        condition: service_started
+    environment:
+      KAFKA_BOOTSTRAP_SERVERS: kafka:29092
+    volumes:
+      - .:/app
+    working_dir: /app
+    command: >
+      bash -c "pip install -q kafka-python &&
+        python scripts/consume_enriched.py --max 5"
+    profiles:
+      - consume
+
+  online-scoring:
+    image: python:3.10-slim
+    container_name: fraud-online-scoring
+    depends_on:
+      kafka:
+        condition: service_started
+    environment:
+      KAFKA_BOOTSTRAP_SERVERS: kafka:29092
+      MODEL_ARTIFACT_PATH: /app/spark_pipeline/artifacts/logistic_regression/model_artifact.json
+    volumes:
+      - .:/app
+    working_dir: /app
+    command: >
+      bash -c "pip install -q kafka-python PyYAML &&
+        python services/online_scoring/service.py"
+    profiles:
+      - scoring
+
+  consume-scores:
+    image: python:3.10-slim
+    container_name: fraud-consume-scores
+    depends_on:
+      kafka:
+        condition: service_started
+    environment:
+      KAFKA_BOOTSTRAP_SERVERS: kafka:29092
+    volumes:
+      - .:/app
+    working_dir: /app
+    command: >
+      bash -c "pip install -q kafka-python &&
+        python scripts/consume_model_scores.py --max 5"
+    profiles:
+      - scores
+
+  consume-alerts:
+    image: python:3.10-slim
+    container_name: fraud-consume-alerts
+    depends_on:
+      kafka:
+        condition: service_started
+    environment:
+      KAFKA_BOOTSTRAP_SERVERS: kafka:29092
+    volumes:
+      - .:/app
+    working_dir: /app
+    command: >
+      bash -c "pip install -q kafka-python &&
+        python scripts/consume_alerts.py --max 5"
+    profiles:
+      - alerts
+
+  # Flink cluster (optional - PyFlink runs locally; uncomment for cluster mode)
+  # jobmanager:
+  #   image: flink:1.18.1-scala_2.12
+  #   container_name: fraud-flink-jobmanager
+  #   depends_on:
+  #     kafka:
+  #       condition: service_healthy
+  #   command: jobmanager
+  #   ports:
+  #     - "8081:8081"
+  #   environment:
+  #     FLINK_PROPERTIES: "jobmanager.rpc.address: jobmanager"
+  #   healthcheck:
+  #     test: ["CMD", "curl", "-f", "http://localhost:8081"]
+  #     interval: 10s
+  #     timeout: 5s
+  #     retries: 5
+  #
+  # taskmanager:
+  #   image: flink:1.18.1-scala_2.12
+  #   container_name: fraud-flink-taskmanager
+  #   depends_on:
+  #     jobmanager:
+  #       condition: service_healthy
+  #   command: taskmanager
+  #   environment:
+  #     FLINK_PROPERTIES: "jobmanager.rpc.address: jobmanager"
+
+volumes:
+  zookeeper-data:
+  kafka-data:

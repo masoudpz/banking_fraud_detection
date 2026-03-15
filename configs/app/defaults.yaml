@@ -1,0 +1,47 @@
+# Application configuration defaults
+# Override via environment variables (e.g., KAFKA_BOOTSTRAP_SERVERS)
+
+kafka:
+  # Use 127.0.0.1 (not localhost) to avoid IPv6 issues on Windows with Docker
+  bootstrap_servers: "127.0.0.1:9092"
+  raw_transactions_topic: "raw_transactions"
+  enriched_transactions_topic: "enriched_transactions"
+  model_scores_topic: "model_scores"
+  fraud_alerts_topic: "fraud_alerts"
+  dead_letter_topic: "dead_letter_events"
+
+replay:
+  # Replay speed: 1 = real-time (1 step = 1 hour), 60 = 1 step per minute, 3600 = 1 step per second
+  speed_multiplier: 60
+  # Max rows to replay (null = all). Use small value for fast testing.
+  max_rows: null
+  # Batch size for Kafka producer
+  batch_size: 100
+
+data:
+  # Path to PaySim CSV (relative to project root or absolute)
+  paysim_path: "data/raw/PS_20174392719_1491204439457_log.csv"
+  # Sample data for testing when full dataset not available
+  sample_path: "data/samples/sample_transactions.csv"
+
+spark:
+  app_name: "FraudDetectionTraining"
+  master: "local[*]"
+  artifacts_dir: "spark_pipeline/artifacts"
+  reports_dir: "monitoring/reports"
+
+scoring:
+  model_artifact_path: "spark_pipeline/artifacts/random_forest/model_artifact.json"
+  model_name: "random_forest"
+  probability_threshold: 0.7
+  score_topic: "model_scores"
+  alert_topic: "fraud_alerts"
+
+backtesting:
+  num_windows: 3
+  min_train_ratio: 0.5
+  validation_ratio: 0.15
+  test_ratio: 0.15
+  step_ratio: 0.1
+  retraining_dir: "spark_pipeline/artifacts/retraining"
+  report_path: "monitoring/reports/backtesting_metrics.json"

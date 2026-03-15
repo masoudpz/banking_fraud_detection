@@ -1,0 +1,74 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://banking-fraud-detection/schemas/transaction_event.json",
+  "title": "TransactionEvent",
+  "description": "Event schema for PaySim transaction messages published to raw_transactions topic",
+  "type": "object",
+  "required": [
+    "transaction_id",
+    "event_time",
+    "transaction_type",
+    "amount",
+    "source_balance_before",
+    "source_balance_after",
+    "dest_balance_before",
+    "dest_balance_after",
+    "is_fraud"
+  ],
+  "properties": {
+    "transaction_id": {
+      "type": "string",
+      "description": "Unique identifier for the transaction"
+    },
+    "event_time": {
+      "type": "integer",
+      "description": "Simulated event time (PaySim step) - 1 unit = 1 hour in simulated time"
+    },
+    "transaction_type": {
+      "type": "string",
+      "enum": ["PAYMENT", "TRANSFER", "CASH_OUT", "CASH_IN", "DEBIT"],
+      "description": "Type of transaction"
+    },
+    "amount": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Transaction amount"
+    },
+    "source_account": {
+      "type": "string",
+      "description": "Source/originator account identifier (nameOrig from PaySim)"
+    },
+    "dest_account": {
+      "type": "string",
+      "description": "Destination account identifier (nameDest from PaySim)"
+    },
+    "source_balance_before": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Source account balance before transaction (oldbalanceOrg)"
+    },
+    "source_balance_after": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Source account balance after transaction (newbalanceOrig)"
+    },
+    "dest_balance_before": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Destination account balance before transaction (oldbalanceDest)"
+    },
+    "dest_balance_after": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Destination account balance after transaction (newbalanceDest)"
+    },
+    "is_fraud": {
+      "type": "boolean",
+      "description": "Ground truth fraud label (isFraud from PaySim)"
+    },
+    "is_flagged_fraud": {
+      "type": "boolean",
+      "description": "Whether transaction was flagged by PaySim rules (isFlaggedFraud)"
+    }
+  }
+}

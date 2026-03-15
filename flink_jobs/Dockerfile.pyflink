@@ -1,0 +1,12 @@
+FROM python:3.10-slim
+
+ENV PYTHONUNBUFFERED=1
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends \
+        bash \
+        default-jre-headless \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN python -m pip install --no-cache-dir apache-flink==1.18.1
+
+WORKDIR /app

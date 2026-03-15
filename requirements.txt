@@ -1,0 +1,13 @@
+# Phase 1: Transaction Replay Service
+kafka-python>=2.0.2
+PyYAML>=6.0
+
+# Phase 2: Flink enrichment job (1.18.1 matches flink-sql-connector-kafka-3.2.0-1.18)
+apache-flink==1.18.1
+
+# Phase 3: Spark batch training pipeline
+pyspark
+
+# Phase 6: UI and lightweight validation tests
+gradio
+jsonschema

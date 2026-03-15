@@ -1,0 +1,12 @@
+[
+  {
+    "window_index": 1,
+    "best_model": "random_forest",
+    "artifact_path": "D:\\Projects\\banking_fraud_detection\\spark_pipeline\\artifacts\\retraining\\window_01\\random_forest\\model_artifact.json"
+  },
+  {
+    "window_index": 2,
+    "best_model": "random_forest",
+    "artifact_path": "D:\\Projects\\banking_fraud_detection\\spark_pipeline\\artifacts\\retraining\\window_02\\random_forest\\model_artifact.json"
+  }
+]
